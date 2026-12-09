@@ -167,6 +167,17 @@ service cloud.firestore {
       allow delete: if signedIn()
         && resource.data.therapistId == request.auth.uid;
     }
+    // ------------------------------------------------------- config/service
+    // config/service -> { url, updatedAt }: where the analysis service runs
+    // now (the laptop's tunnel address changes on every start). Anyone may
+    // read it (the app reads it before sign-in; the service itself checks
+    // sign-in). Only the laptop script writes it, with the project owner's
+    // login, which these rules don't apply to. Nobody can write it from the app.
+    match /config/service {
+      allow read: if true;
+      allow write: if false;
+    }
+
       // ------------------------------------------------------------- attempts
     // attempts/{id} -> { userId, therapistId, exerciseId, sessionId, text,
     //     romanized?, recordingMs, createdAt, result{...analysis response...} }

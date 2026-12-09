@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,6 +16,7 @@ import 'services/firebase_auth_repository.dart';
 import 'services/firebase_practice_repository.dart';
 import 'services/practice_repository.dart';
 import 'services/reference_audio.dart';
+import 'services/service_address.dart';
 import 'services/voice_recorder.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
@@ -26,7 +28,12 @@ Future<void> main() async {
   authRepository = FirebaseAuthRepository();
   practiceRepository = FirebasePracticeRepository();
   voiceRecorder = RecordVoiceRecorder();
-  analysisService = analysisServiceFromConfig();
+  final service = analysisServiceFromConfig(
+    lookUpUrl: publishedServiceUrl,
+    idToken: () async => FirebaseAuth.instance.currentUser?.getIdToken(),
+  );
+  if (service is HttpAnalysisService) service.warmUp(); // not awaited
+  analysisService = service;
   starterWords = await StarterWords.load();
   await RecordingFiles.init();
   runApp(const SonusApp());

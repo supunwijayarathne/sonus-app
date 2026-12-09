@@ -94,6 +94,74 @@ void main() {
     );
   });
 
+  test('sends the signed-in user\'s token (none on the laptop)', () async {
+    final headers = <Map<String, String>>[];
+    Future<http.Response> reply(http.Request r) async {
+      headers.add(r.headers);
+      return http.Response.bytes(utf8.encode(jsonEncode(_serviceJson)), 200);
+    }
+
+    await HttpAnalysisService(
+      Uri.parse('https://example.hf.space'),
+      client: MockClient(reply),
+      idToken: () async => 'token-123',
+    ).analyze(text: 'මල', audioPath: audioPath);
+    await service(reply).analyze(text: 'මල', audioPath: audioPath);
+
+    expect(headers.first['Authorization'], 'Bearer token-123');
+    expect(headers.last.containsKey('Authorization'), isFalse);
+  });
+
+  test('looks the address up before each recording', () async {
+    final urls = <String>[];
+    var address = 'https://first.trycloudflare.com';
+    final s = HttpAnalysisService.lookUp(
+      () async => Uri.parse(address),
+      client: MockClient((r) async {
+        urls.add(r.url.toString());
+        return http.Response.bytes(utf8.encode(jsonEncode(_serviceJson)), 200);
+      }),
+    );
+    await s.analyze(text: 'මල', audioPath: audioPath);
+    address = 'https://second.trycloudflare.com'; // the tunnel restarted
+    await s.analyze(text: 'මල', audioPath: audioPath);
+    expect(urls, [
+      'https://first.trycloudflare.com/analyze',
+      'https://second.trycloudflare.com/analyze',
+    ]);
+  });
+
+  test('address lookup fails (offline): asks to check the connection', () {
+    final s = HttpAnalysisService.lookUp(
+      () async => throw Exception('offline'),
+      client: MockClient((_) async => http.Response('', 200)),
+    );
+    expect(
+      s.analyze(text: 'මල', audioPath: audioPath),
+      throwsA(
+        isA<AnalysisException>().having(
+          (e) => e.message,
+          'message',
+          AnalysisException.unreachable,
+        ),
+      ),
+    );
+  });
+
+  test('sign-in refused: asks to sign in again', () async {
+    final s = service((_) async => http.Response('{"detail":"x"}', 401));
+    await expectLater(
+      s.analyze(text: 'මල', audioPath: audioPath),
+      throwsA(
+        isA<AnalysisException>().having(
+          (e) => e.message,
+          'message',
+          AnalysisException.signIn,
+        ),
+      ),
+    );
+  });
+
   test('a reply that is not the result JSON', () async {
     final s = service((_) async => http.Response('<html>', 200));
     await expectLater(

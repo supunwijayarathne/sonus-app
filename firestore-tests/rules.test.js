@@ -452,3 +452,15 @@ describe('attempts: reading', () => {
     await assertFails(getDoc(doc(as('amaya'), 'attempts/a1')));
   });
 });
+
+describe('config/service (the analysis service address)', () => {
+  it('anyone can read it, nobody can write it from the app', async () => {
+    await env.withSecurityRulesDisabled((ctx) =>
+      setDoc(doc(ctx.firestore(), 'config/service'), { url: 'https://a.trycloudflare.com' }));
+    await assertSucceeds(getDoc(doc(as(null), 'config/service')));
+    await assertSucceeds(getDoc(doc(as('nimali'), 'config/service')));
+    await assertFails(setDoc(doc(as('amaya'), 'config/service'), { url: 'https://evil.example' }));
+    await assertFails(setDoc(doc(as(null), 'config/service'), { url: 'https://evil.example' }));
+    await assertFails(getDoc(doc(as('amaya'), 'config/other')));
+  });
+});
