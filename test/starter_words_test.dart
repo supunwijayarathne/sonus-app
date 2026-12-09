@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:sonus_app/data/mock_data.dart';
 import 'package:sonus_app/features/exercises/starter_words_screen.dart';
 import 'package:sonus_app/features/practice/practice_screen.dart';
 import 'package:sonus_app/models/practice_word.dart';
@@ -46,8 +45,20 @@ void main() {
         expect(File(word.assetPath).existsSync(), isTrue, reason: word.id);
         expect(word.length, greaterThan(Duration.zero), reason: word.id);
       }
-      expect(_all.lookup('මල')!.id, 'w001');
+      expect(_all.lookup('ලස්සන')!.id, 'w001');
       expect(_all.lookup('no such word'), isNull);
+    });
+
+    test('every word has at least 3 Sinhala letters', () {
+      // Letters = independent vowels (අ…ඖ) and consonants (ක…ෆ); vowel
+      // signs and the hal mark don't count, so මල is 2 and ලස්සන is 4.
+      bool isLetter(int c) =>
+          (c >= 0x0D85 && c <= 0x0D96) || (c >= 0x0D9A && c <= 0x0DC6);
+      final short = [
+        for (final word in _all.words)
+          if (word.text.runes.where(isLetter).length < 3) word.text,
+      ];
+      expect(short, isEmpty);
     });
 
     test("the app's G2P agrees with the service's for every word", () {
@@ -66,7 +77,7 @@ void main() {
     testWidgets('plays the computer voice for a starter word', (tester) async {
       phoneSize(tester);
       await tester.pumpWidget(
-        _app(const PracticeScreen(words: MockData.practiceWords)), // මල
+        _app(const PracticeScreen(words: [PracticeWord(text: 'ලස්සන')])),
       );
       expect(find.text('The reference sound is a computer voice.'), findsOne);
       expect(find.text('Listen to the pronunciation'), findsOneWidget);
@@ -114,20 +125,20 @@ void main() {
         _app(
           const StarterWordsScreen(
             therapistId: 't1',
-            alreadyAdded: {'මල'},
+            alreadyAdded: {'ලස්සන'},
           ),
         ),
       );
 
       // Already in the library: shown, but can't be chosen again.
-      expect(find.text('flower · already in your library'), findsOneWidget);
+      expect(find.text('beautiful · already in your library'), findsOneWidget);
 
-      await tester.tap(find.text('බර'));
-      await tester.tap(find.text('ගල'));
+      await tester.tap(find.text('බල්ලා'));
+      await tester.tap(find.text('අලියා'));
       await tester.pump();
       expect(find.text('Add 2 exercises'), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Listen to බර'));
+      await tester.tap(find.byTooltip('Listen to බල්ලා'));
       await tester.pump();
       expect(player.played, ['assets/reference_audio/w003.wav']);
       player.finish();
@@ -136,9 +147,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(repo.allExercises, hasLength(before + 2));
       final added = repo.allExercises.take(2).map((e) => e.text).toSet();
-      expect(added, {'බර', 'ගල'});
-      final bara = repo.allExercises.firstWhere((e) => e.text == 'බර');
-      expect(bara.expectedPhonemes, ['b', 'a', 'r', 'ə']);
+      expect(added, {'බල්ලා', 'අලියා'});
+      final balla = repo.allExercises.firstWhere((e) => e.text == 'බල්ලා');
+      expect(balla.expectedPhonemes, ['b', 'a', 'l', 'l', 'aː']);
     });
 
     testWidgets('select all skips words already added', (tester) async {
@@ -147,7 +158,7 @@ void main() {
         _app(
           const StarterWordsScreen(
             therapistId: 't1',
-            alreadyAdded: {'මල', 'බර'},
+            alreadyAdded: {'ලස්සන', 'අලියා'},
           ),
         ),
       );
