@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sonus_app/data/mock_data.dart';
 import 'package:sonus_app/features/home/user_shell.dart';
 import 'package:sonus_app/features/practice/practice_screen.dart';
+import 'package:sonus_app/models/home_summary.dart';
+import 'package:sonus_app/models/practice_session.dart';
 import 'package:sonus_app/models/user_profile.dart';
 import 'package:sonus_app/models/user_role.dart';
 import 'package:sonus_app/services/auth_repository.dart';
@@ -247,6 +249,33 @@ void main() {
       expect(player.isPlaying, isFalse);
       expect(find.text('Listen to the pronunciation'), findsOneWidget);
     });
+  });
+
+  test('this week counts practice days, not sessions', () {
+    PracticeSession at(DateTime t) =>
+        PracticeSession(id: '$t', at: t, attempts: const []);
+    final summary = HomeSummary.fromSessions(
+      MockData.user,
+      [
+        at(DateTime(2026, 11, 26, 18)), // Thursday, twice
+        at(DateTime(2026, 11, 26, 9)),
+        at(DateTime(2026, 11, 24, 9)), // Tuesday, three times
+        at(DateTime(2026, 11, 24, 10)),
+        at(DateTime(2026, 11, 24, 11)),
+        at(DateTime(2026, 11, 20, 9)), // last week
+      ],
+      now: DateTime(2026, 11, 28, 20), // Saturday
+    );
+    expect(summary.daysPractised, 2);
+    expect(summary.week, [
+      DayStatus.open,
+      DayStatus.done,
+      DayStatus.open,
+      DayStatus.done,
+      DayStatus.open,
+      DayStatus.today,
+      DayStatus.open,
+    ]);
   });
 
   group('format', () {

@@ -148,15 +148,15 @@ class HomeScreen extends StatelessWidget {
           SectionHeader(
             'This week',
             trailing: Text(
-              '${summary.sessionsDone} of ${plural(summary.sessionsPlanned, 'session')}',
+              '${summary.daysPractised} of ${plural(summary.daysPlanned, 'day')}',
               style: AppTypography.small,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
           WeekTracker(
             week: summary.week,
-            sessionsDone: summary.sessionsDone,
-            sessionsPlanned: summary.sessionsPlanned,
+            daysPractised: summary.daysPractised,
+            daysPlanned: summary.daysPlanned,
           ),
           if (summary.recent != null) ...[
             const SizedBox(height: AppSpacing.xl),

@@ -135,7 +135,7 @@ class AppTypography {
     family: sinhalaFamily,
   );
 
-  /// Smaller secondary text (list subtitles, "3 of 4 sessions").
+  /// Smaller secondary text (list subtitles, "2 of 4 days").
   static final TextStyle small = _style(
     size: 14,
     weight: 400,

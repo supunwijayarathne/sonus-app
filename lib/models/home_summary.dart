@@ -10,8 +10,8 @@ class HomeSummary {
     required this.firstName,
     required this.initials,
     required this.week,
-    required this.sessionsDone,
-    required this.sessionsPlanned,
+    required this.daysPractised,
+    required this.daysPlanned,
     this.recent,
   });
 
@@ -33,25 +33,29 @@ class HomeSummary {
           s.at.day == day.day,
     );
 
+    final week = [
+      for (var i = 0; i < 7; i++)
+        if (practisedOn(monday.add(Duration(days: i))))
+          DayStatus.done
+        else if (i == now.weekday - 1)
+          DayStatus.today
+        else
+          DayStatus.open,
+    ];
+
     return HomeSummary(
       firstName: profile.firstName,
       initials: profile.initials,
-      week: [
-        for (var i = 0; i < 7; i++)
-          if (practisedOn(monday.add(Duration(days: i))))
-            DayStatus.done
-          else if (i == now.weekday - 1)
-            DayStatus.today
-          else
-            DayStatus.open,
-      ],
-      sessionsDone: thisWeek.length,
-      sessionsPlanned: weeklyPlan,
+      week: week,
+      // Days, not sessions: several sessions on one day count once, so the
+      // number matches the ticked circles.
+      daysPractised: week.where((d) => d == DayStatus.done).length,
+      daysPlanned: weeklyPlan,
       recent: sessions.isEmpty ? null : sessions.first,
     );
   }
 
-  /// Suggested number of practice sessions per week.
+  /// Suggested number of practice days per week.
   static const weeklyPlan = 4;
 
   final String firstName;
@@ -60,7 +64,7 @@ class HomeSummary {
   /// Monday..Sunday, always 7 items.
   final List<DayStatus> week;
 
-  final int sessionsDone;
-  final int sessionsPlanned;
+  final int daysPractised;
+  final int daysPlanned;
   final PracticeSession? recent;
 }

@@ -13,13 +13,13 @@ class WeekTracker extends StatelessWidget {
   const WeekTracker({
     super.key,
     required this.week,
-    required this.sessionsDone,
-    required this.sessionsPlanned,
+    required this.daysPractised,
+    required this.daysPlanned,
   });
 
   final List<DayStatus> week;
-  final int sessionsDone;
-  final int sessionsPlanned;
+  final int daysPractised;
+  final int daysPlanned;
 
   static const _letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   static const _names = [
@@ -33,10 +33,10 @@ class WeekTracker extends StatelessWidget {
   ];
 
   String get _message {
-    final left = sessionsPlanned - sessionsDone;
+    final left = daysPlanned - daysPractised;
     if (left <= 0) return 'You completed your weekly plan.';
-    if (left == 1) return 'One more session to reach your weekly plan.';
-    return '$left more sessions to reach your weekly plan.';
+    if (left == 1) return 'One more day of practice to reach your weekly plan.';
+    return '$left more days of practice to reach your weekly plan.';
   }
 
   @override

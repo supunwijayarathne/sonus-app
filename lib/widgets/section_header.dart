@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_typography.dart';
 
-/// Section title on the left, optional widget on the right ("3 of 4 sessions", "View history").
+/// Section title on the left, optional widget on the right ("2 of 4 days", "View history").
 class SectionHeader extends StatelessWidget {
   const SectionHeader(this.title, {super.key, this.trailing});
 
