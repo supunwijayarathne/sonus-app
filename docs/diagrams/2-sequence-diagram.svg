@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="1250" viewBox="0 0 1390 1250">
+<rect id="background" x="0" y="0" width="1390" height="1250" rx="0" fill="#FAFAFC" stroke="none" stroke-width="1.5"/>
+<text id="title" x="40" y="52" font-family="Inter" font-size="26" font-weight="700" fill="#1F2330" text-anchor="start">Sequence: one practice attempt</text>
+<text id="subtitle" x="40" y="80" font-family="Inter" font-size="14" font-weight="400" fill="#5B6172" text-anchor="start">From recording to result and therapist review. Solid = request, dashed = reply.</text>
+<g id="lifeline Adult user">
+<rect x="25" y="110" width="190" height="46" rx="10" fill="#ECECFB" stroke="#5B5BD6" stroke-width="1.5"/>
+<text x="120" y="139" font-family="Inter" font-size="14" font-weight="700" fill="#1F2330" text-anchor="middle">Adult user</text>
+<polyline points="120,156 120,1215" fill="none" stroke="#8A90A2" stroke-width="1.2" stroke-dasharray="5 5"/>
+</g>
+<g id="lifeline Sonus app (phone)">
+<rect x="255" y="110" width="190" height="46" rx="10" fill="#ECECFB" stroke="#5B5BD6" stroke-width="1.5"/>
+<text x="350" y="139" font-family="Inter" font-size="14" font-weight="700" fill="#1F2330" text-anchor="middle">Sonus app (phone)</text>
+<polyline points="350,156 350,1215" fill="none" stroke="#8A90A2" stroke-width="1.2" stroke-dasharray="5 5"/>
+</g>
+<g id="lifeline Firebase Auth">
+<rect x="485" y="110" width="190" height="46" rx="10" fill="#ECECFB" stroke="#5B5BD6" stroke-width="1.5"/>
+<text x="580" y="139" font-family="Inter" font-size="14" font-weight="700" fill="#1F2330" text-anchor="middle">Firebase Auth</text>
+<polyline points="580,156 580,1215" fill="none" stroke="#8A90A2" stroke-width="1.2" stroke-dasharray="5 5"/>
+</g>
+<g id="lifeline Analysis service">
+<rect x="715" y="110" width="190" height="46" rx="10" fill="#ECECFB" stroke="#5B5BD6" stroke-width="1.5"/>
+<text x="810" y="139" font-family="Inter" font-size="14" font-weight="700" fill="#1F2330" text-anchor="middle">Analysis service</text>
+<polyline points="810,156 810,1215" fill="none" stroke="#8A90A2" stroke-width="1.2" stroke-dasharray="5 5"/>
+</g>
+<g id="lifeline Cloud Firestore">
+<rect x="945" y="110" width="190" height="46" rx="10" fill="#ECECFB" stroke="#5B5BD6" stroke-width="1.5"/>
+<text x="1040" y="139" font-family="Inter" font-size="14" font-weight="700" fill="#1F2330" text-anchor="middle">Cloud Firestore</text>
+<polyline points="1040,156 1040,1215" fill="none" stroke="#8A90A2" stroke-width="1.2" stroke-dasharray="5 5"/>
+</g>
+<g id="lifeline Therapist (app)">
+<rect x="1175" y="110" width="190" height="46" rx="10" fill="#ECECFB" stroke="#5B5BD6" stroke-width="1.5"/>
+<text x="1270" y="139" font-family="Inter" font-size="14" font-weight="700" fill="#1F2330" text-anchor="middle">Therapist (app)</text>
+<polyline points="1270,156 1270,1215" fill="none" stroke="#8A90A2" stroke-width="1.2" stroke-dasharray="5 5"/>
+</g>
+<g id="message Open word, play reference sound">
+<polyline points="120,200 346,200" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="346,200 335.0,205.5 335.0,194.5" fill="#1F2330"/>
+<text x="235.0" y="192" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="middle">Open word, play reference sound</text>
+</g>
+<g id="message Record the word">
+<polyline points="120,250 346,250" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="346,250 335.0,255.5 335.0,244.5" fill="#1F2330"/>
+<text x="235.0" y="242" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="middle">Record the word</text>
+<text x="235.0" y="268" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">16 kHz mono WAV</text>
+</g>
+<g id="message Quality check on the phone">
+<polyline points="350,312 400,312 400,338 354,338" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="354,338 365.0,332.5 365.0,343.5" fill="#1F2330"/>
+<text x="410" y="316" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="start">Quality check on the phone</text>
+<text x="410" y="334" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="start">empty, &lt; 0.3 s, &gt; 15 s or near-silent?</text>
+</g>
+<g id="frame alt [recording not usable]">
+<rect x="60" y="364" width="410" height="84" rx="6" fill="none" stroke="#D99A2B" stroke-width="1.4"/>
+<rect x="60" y="364" width="207.20000000000002" height="24" rx="6" fill="#EEF0F6" stroke="#D99A2B" stroke-width="1.2"/>
+<text x="70" y="381" font-family="Inter" font-size="12" font-weight="700" fill="#1F2330" text-anchor="start">alt [recording not usable]</text>
+</g>
+<g id="message Please record again (nothing is sent)">
+<polyline points="350,422 124,422" fill="none" stroke="#5B6172" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="124,422 135.0,416.5 135.0,427.5" fill="#5B6172"/>
+<text x="235.0" y="414" font-family="Inter" font-size="13" font-weight="400" fill="#5B6172" text-anchor="middle">Please record again (nothing is sent)</text>
+</g>
+<g id="message Read config/service">
+<polyline points="350,484 1036,484" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="1036,484 1025.0,489.5 1025.0,478.5" fill="#1F2330"/>
+<text x="695.0" y="476" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="middle">Read config/service</text>
+<text x="695.0" y="502" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">current service address</text>
+</g>
+<g id="message url">
+<polyline points="1040,546 354,546" fill="none" stroke="#5B6172" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="354,546 365.0,540.5 365.0,551.5" fill="#5B6172"/>
+<text x="695.0" y="538" font-family="Inter" font-size="13" font-weight="400" fill="#5B6172" text-anchor="middle">url</text>
+</g>
+<g id="message Get ID token">
+<polyline points="350,596 576,596" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="576,596 565.0,601.5 565.0,590.5" fill="#1F2330"/>
+<text x="465.0" y="588" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="middle">Get ID token</text>
+</g>
+<g id="message Firebase ID token">
+<polyline points="580,646 354,646" fill="none" stroke="#5B6172" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="354,646 365.0,640.5 365.0,651.5" fill="#5B6172"/>
+<text x="465.0" y="638" font-family="Inter" font-size="13" font-weight="400" fill="#5B6172" text-anchor="middle">Firebase ID token</text>
+</g>
+<g id="message POST /analyze">
+<polyline points="350,696 806,696" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="806,696 795.0,701.5 795.0,690.5" fill="#1F2330"/>
+<text x="580.0" y="688" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="middle">POST /analyze</text>
+<text x="580.0" y="714" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">audio + text, Authorization: Bearer token</text>
+</g>
+<g id="message Check token, G2P, model, align">
+<polyline points="810,758 860,758 860,784 814,784" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="814,784 825.0,778.5 825.0,789.5" fill="#1F2330"/>
+<text x="870" y="762" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="start">Check token, G2P, model, align</text>
+<text x="870" y="780" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="start">MMS-300M + BiLSTM-CTC</text>
+</g>
+<g id="message Result JSON">
+<polyline points="810,816 354,816" fill="none" stroke="#5B6172" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="354,816 365.0,810.5 365.0,821.5" fill="#5B6172"/>
+<text x="580.0" y="808" font-family="Inter" font-size="13" font-weight="400" fill="#5B6172" text-anchor="middle">Result JSON</text>
+<text x="580.0" y="834" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">expected, predicted, ops, match %</text>
+</g>
+<g id="message Save attempt + result">
+<polyline points="350,878 1036,878" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="1036,878 1025.0,883.5 1025.0,872.5" fill="#1F2330"/>
+<text x="695.0" y="870" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="middle">Save attempt + result</text>
+<text x="695.0" y="896" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">write-once (rules)</text>
+</g>
+<g id="message Result screen: sound chips, l → r">
+<polyline points="350,940 124,940" fill="none" stroke="#5B6172" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="124,940 135.0,934.5 135.0,945.5" fill="#5B6172"/>
+<text x="235.0" y="932" font-family="Inter" font-size="13" font-weight="400" fill="#5B6172" text-anchor="middle">Result screen: sound chips, l → r</text>
+<text x="235.0" y="958" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">suggestion, not a diagnosis</text>
+</g>
+<g id="frame later: therapist review">
+<rect x="920" y="1012" width="460" height="190" rx="6" fill="none" stroke="#8A90A2" stroke-width="1.4"/>
+<rect x="920" y="1012" width="185.6" height="24" rx="6" fill="#EEF0F6" stroke="#8A90A2" stroke-width="1.2"/>
+<text x="930" y="1029" font-family="Inter" font-size="12" font-weight="700" fill="#1F2330" text-anchor="start">later: therapist review</text>
+</g>
+<g id="message Read attempts of linked users">
+<polyline points="1270,1070 1044,1070" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="1044,1070 1055.0,1064.5 1055.0,1075.5" fill="#1F2330"/>
+<text x="1155.0" y="1062" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="middle">Read attempts of linked users</text>
+</g>
+<g id="message attempts + automated results">
+<polyline points="1040,1120 1266,1120" fill="none" stroke="#5B6172" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="1266,1120 1255.0,1125.5 1255.0,1114.5" fill="#5B6172"/>
+<text x="1155.0" y="1112" font-family="Inter" font-size="13" font-weight="400" fill="#5B6172" text-anchor="middle">attempts + automated results</text>
+</g>
+<g id="message Save review (separate record)">
+<polyline points="1270,1170 1044,1170" fill="none" stroke="#1F2330" stroke-width="1.4"/>
+<polygon points="1044,1170 1055.0,1164.5 1055.0,1175.5" fill="#1F2330"/>
+<text x="1155.0" y="1162" font-family="Inter" font-size="13" font-weight="400" fill="#1F2330" text-anchor="middle">Save review (separate record)</text>
+<text x="1155.0" y="1188" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">planned: attempts/{id}/reviews</text>
+</g>
+</svg>

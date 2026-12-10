@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="860" viewBox="0 0 1480 860">
+<rect id="background" x="0" y="0" width="1480" height="860" rx="0" fill="#FAFAFC" stroke="none" stroke-width="1.5"/>
+<text id="title" x="40" y="52" font-family="Inter" font-size="26" font-weight="700" fill="#1F2330" text-anchor="start">Sonus data model (Cloud Firestore)</text>
+<text id="subtitle" x="40" y="80" font-family="Inter" font-size="14" font-weight="400" fill="#5B6172" text-anchor="start">Collections and fields. PK = document id, FK = refers to another document. 1 and N = how many on each side.</text>
+<g id="entity users">
+<rect x="40" y="110" width="380" height="258" rx="10" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="1.8"/>
+<rect x="40" y="110" width="380" height="40" rx="10" fill="#ECECFB" stroke="none" stroke-width="1.5"/>
+<text x="56" y="136" font-family="Inter" font-size="16" font-weight="700" fill="#1F2330" text-anchor="start">users</text>
+<text x="404" y="136" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="end" font-style="italic">adult users and therapists</text>
+<text x="56" y="169" font-family="Inter" font-size="11" font-weight="700" fill="#5B5BD6" text-anchor="start">PK</text>
+<text x="92" y="169" font-family="Inter" font-size="13.5" font-weight="600" fill="#1F2330" text-anchor="start">uid</text>
+<text x="404" y="169" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string (Firebase Auth id)</text>
+<text x="92" y="195" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">role</text>
+<text x="404" y="195" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">"user" | "therapist"</text>
+<text x="92" y="221" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">name</text>
+<text x="404" y="221" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="92" y="247" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">email</text>
+<text x="404" y="247" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="92" y="273" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">code</text>
+<text x="404" y="273" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="92" y="299" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">inviteCode</text>
+<text x="404" y="299" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string (therapists)</text>
+<text x="56" y="325" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="92" y="325" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">therapistId</text>
+<text x="404" y="325" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">users.uid (adult users, after linking)</text>
+<text x="92" y="351" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">createdAt</text>
+<text x="404" y="351" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">timestamp</text>
+</g>
+<g id="entity inviteCodes">
+<rect x="40" y="470" width="380" height="102" rx="10" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="1.8"/>
+<rect x="40" y="470" width="380" height="40" rx="10" fill="#ECECFB" stroke="none" stroke-width="1.5"/>
+<text x="56" y="496" font-family="Inter" font-size="16" font-weight="700" fill="#1F2330" text-anchor="start">inviteCodes</text>
+<text x="404" y="496" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="end" font-style="italic">look-up for linking</text>
+<text x="56" y="529" font-family="Inter" font-size="11" font-weight="700" fill="#5B5BD6" text-anchor="start">PK</text>
+<text x="92" y="529" font-family="Inter" font-size="13.5" font-weight="600" fill="#1F2330" text-anchor="start">code</text>
+<text x="404" y="529" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="56" y="555" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="92" y="555" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">therapistId</text>
+<text x="404" y="555" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">users.uid</text>
+</g>
+<g id="entity config/service">
+<rect x="40" y="640" width="380" height="102" rx="10" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="1.8"/>
+<rect x="40" y="640" width="380" height="40" rx="10" fill="#ECECFB" stroke="none" stroke-width="1.5"/>
+<text x="56" y="666" font-family="Inter" font-size="16" font-weight="700" fill="#1F2330" text-anchor="start">config/service</text>
+<text x="404" y="666" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="end" font-style="italic">one document</text>
+<text x="92" y="699" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">url</text>
+<text x="404" y="699" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">analysis service address</text>
+<text x="92" y="725" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">updatedAt</text>
+<text x="404" y="725" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">timestamp</text>
+</g>
+<g id="entity exercises">
+<rect x="550" y="110" width="380" height="232" rx="10" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="1.8"/>
+<rect x="550" y="110" width="380" height="40" rx="10" fill="#ECECFB" stroke="none" stroke-width="1.5"/>
+<text x="566" y="136" font-family="Inter" font-size="16" font-weight="700" fill="#1F2330" text-anchor="start">exercises</text>
+<text x="914" y="136" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="end" font-style="italic">therapist's word library</text>
+<text x="566" y="169" font-family="Inter" font-size="11" font-weight="700" fill="#5B5BD6" text-anchor="start">PK</text>
+<text x="602" y="169" font-family="Inter" font-size="13.5" font-weight="600" fill="#1F2330" text-anchor="start">id</text>
+<text x="914" y="169" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="566" y="195" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="602" y="195" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">therapistId</text>
+<text x="914" y="195" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">users.uid</text>
+<text x="602" y="221" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">text</text>
+<text x="914" y="221" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">Sinhala word (NFC)</text>
+<text x="602" y="247" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">romanized</text>
+<text x="914" y="247" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string, optional</text>
+<text x="602" y="273" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">expectedPhonemes</text>
+<text x="914" y="273" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string[] (G2P)</text>
+<text x="602" y="299" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">g2pVersion</text>
+<text x="914" y="299" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="602" y="325" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">createdAt</text>
+<text x="914" y="325" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">timestamp</text>
+</g>
+<g id="entity assignments">
+<rect x="550" y="470" width="380" height="258" rx="10" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="1.8"/>
+<rect x="550" y="470" width="380" height="40" rx="10" fill="#ECECFB" stroke="none" stroke-width="1.5"/>
+<text x="566" y="496" font-family="Inter" font-size="16" font-weight="700" fill="#1F2330" text-anchor="start">assignments</text>
+<text x="914" y="496" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="end" font-style="italic">copy of the exercise</text>
+<text x="566" y="529" font-family="Inter" font-size="11" font-weight="700" fill="#5B5BD6" text-anchor="start">PK</text>
+<text x="602" y="529" font-family="Inter" font-size="13.5" font-weight="600" fill="#1F2330" text-anchor="start">id</text>
+<text x="914" y="529" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">userId_exerciseId</text>
+<text x="566" y="555" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="602" y="555" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">therapistId</text>
+<text x="914" y="555" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">users.uid</text>
+<text x="566" y="581" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="602" y="581" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">userId</text>
+<text x="914" y="581" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">users.uid</text>
+<text x="566" y="607" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="602" y="607" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">exerciseId</text>
+<text x="914" y="607" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">exercises.id</text>
+<text x="602" y="633" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">text</text>
+<text x="914" y="633" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="602" y="659" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">romanized</text>
+<text x="914" y="659" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string, optional</text>
+<text x="602" y="685" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">expectedPhonemes</text>
+<text x="914" y="685" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string[]</text>
+<text x="602" y="711" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">createdAt</text>
+<text x="914" y="711" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">timestamp</text>
+</g>
+<g id="entity attempts">
+<rect x="1060" y="110" width="380" height="336" rx="10" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="1.8"/>
+<rect x="1060" y="110" width="380" height="40" rx="10" fill="#ECECFB" stroke="none" stroke-width="1.5"/>
+<text x="1076" y="136" font-family="Inter" font-size="16" font-weight="700" fill="#1F2330" text-anchor="start">attempts</text>
+<text x="1424" y="136" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="end" font-style="italic">result is write-once</text>
+<text x="1076" y="169" font-family="Inter" font-size="11" font-weight="700" fill="#5B5BD6" text-anchor="start">PK</text>
+<text x="1112" y="169" font-family="Inter" font-size="13.5" font-weight="600" fill="#1F2330" text-anchor="start">id</text>
+<text x="1424" y="169" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="1076" y="195" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="1112" y="195" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">userId</text>
+<text x="1424" y="195" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">users.uid</text>
+<text x="1076" y="221" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="1112" y="221" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">therapistId</text>
+<text x="1424" y="221" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">users.uid or null (self-practice)</text>
+<text x="1076" y="247" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="1112" y="247" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">exerciseId</text>
+<text x="1424" y="247" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">exercises.id or starter-wNNN</text>
+<text x="1112" y="273" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">sessionId</text>
+<text x="1424" y="273" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="1112" y="299" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">text</text>
+<text x="1424" y="299" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">Sinhala word</text>
+<text x="1112" y="325" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">romanized</text>
+<text x="1424" y="325" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string, optional</text>
+<text x="1112" y="351" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">recordingMs</text>
+<text x="1424" y="351" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">number</text>
+<text x="1112" y="377" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">createdAt</text>
+<text x="1424" y="377" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">timestamp</text>
+<text x="1112" y="403" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">result</text>
+<text x="1424" y="403" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">map: quality, expected, predicted,</text>
+<text x="1112" y="429" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start"></text>
+<text x="1424" y="429" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">ops, match_percent, model_version</text>
+</g>
+<g id="entity attempts/{id}/reviews">
+<rect x="1060" y="520" width="380" height="206" rx="10" fill="#FFFFFF" stroke="#8A90A2" stroke-width="1.8" stroke-dasharray="6 4"/>
+<rect x="1060" y="520" width="380" height="40" rx="10" fill="#EEF0F6" stroke="none" stroke-width="1.5"/>
+<text x="1076" y="546" font-family="Inter" font-size="16" font-weight="700" fill="#1F2330" text-anchor="start">attempts/{id}/reviews</text>
+<text x="1424" y="546" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="end" font-style="italic">planned</text>
+<text x="1076" y="579" font-family="Inter" font-size="11" font-weight="700" fill="#5B5BD6" text-anchor="start">PK</text>
+<text x="1112" y="579" font-family="Inter" font-size="13.5" font-weight="600" fill="#1F2330" text-anchor="start">id</text>
+<text x="1424" y="579" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="1076" y="605" font-family="Inter" font-size="11" font-weight="700" fill="#5B6172" text-anchor="start">FK</text>
+<text x="1112" y="605" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">therapistId</text>
+<text x="1424" y="605" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">users.uid</text>
+<text x="1112" y="631" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">decision</text>
+<text x="1424" y="631" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">confirmed | rejected</text>
+<text x="1112" y="657" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">overridePhonemes</text>
+<text x="1424" y="657" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string[], optional</text>
+<text x="1112" y="683" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">note</text>
+<text x="1424" y="683" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">string</text>
+<text x="1112" y="709" font-family="Inter" font-size="13.5" font-weight="400" fill="#1F2330" text-anchor="start">createdAt</text>
+<text x="1424" y="709" font-family="Inter" font-size="12.5" font-weight="400" fill="#5B6172" text-anchor="end">timestamp</text>
+</g>
+<g id="relation therapist makes exercises">
+<polyline points="420,180 550,180" fill="none" stroke="#8A90A2" stroke-width="1.6"/>
+<text x="428" y="172" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+<text x="532" y="172" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">N</text>
+</g>
+<text x="485" y="198" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">creates</text>
+<g id="relation user receives assignments">
+<polyline points="420,300 480,300 480,560 550,560" fill="none" stroke="#8A90A2" stroke-width="1.6"/>
+<text x="428" y="292" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+<text x="532" y="552" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">N</text>
+</g>
+<text x="488" y="430" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="start">is assigned</text>
+<g id="relation exercise is assigned">
+<polyline points="740,332 740,470" fill="none" stroke="#8A90A2" stroke-width="1.6"/>
+<text x="748" y="352" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+<text x="748" y="464" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">N</text>
+</g>
+<g id="relation exercise practised">
+<polyline points="930,230 1060,230" fill="none" stroke="#8A90A2" stroke-width="1.6"/>
+<text x="938" y="222" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+<text x="1042" y="222" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">N</text>
+</g>
+<text x="995" y="248" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">practised in</text>
+<g id="relation user records attempts">
+<polyline points="230,110 230,92 1250,92 1250,110" fill="none" stroke="#8A90A2" stroke-width="1.6"/>
+<text x="238" y="106" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+<text x="1258" y="106" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">N</text>
+</g>
+<text x="740" y="86" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="middle">records (adult user)</text>
+<g id="relation attempt has reviews">
+<polyline points="1250,446 1250,520" fill="none" stroke="#8A90A2" stroke-width="1.6"/>
+<text x="1258" y="464" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+<text x="1258" y="514" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">N</text>
+</g>
+<text x="1262" y="490" font-family="Inter" font-size="12" font-weight="400" fill="#5B6172" text-anchor="start">reviewed by therapist (separate record)</text>
+<g id="relation therapist has invite code">
+<polyline points="140,368 140,470" fill="none" stroke="#8A90A2" stroke-width="1.6"/>
+<text x="148" y="388" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+<text x="148" y="464" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+</g>
+<g id="relation therapist has users">
+<polyline points="40,280 20,280 20,150 40,150" fill="none" stroke="#8A90A2" stroke-width="1.6"/>
+<text x="4" y="144" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">1</text>
+<text x="4" y="298" font-family="Inter" font-size="14" font-weight="700" fill="#5B5BD6" text-anchor="start">N</text>
+</g>
+<text x="12" y="222" font-family="Inter" font-size="1" font-weight="400" fill="#1F2330" text-anchor="start"></text>
+<g id="legend">
+<text x="560" y="790" font-family="Inter" font-size="13" font-weight="400" fill="#5B6172" text-anchor="start">therapistId links an adult user to one therapist (users → users, 1 to N).  Dashed box = planned, not built yet.</text>
+<text x="560" y="812" font-family="Inter" font-size="13" font-weight="400" fill="#5B6172" text-anchor="start">Recordings are not in Firestore: they stay on the user's phone (Spark plan, no Storage).</text>
+</g>
+</svg>
